@@ -1,0 +1,9 @@
+# Compiled Java
+*.class
+out/
+
+# Editor / OS
+.vscode/
+.idea/
+*.iml
+Thumbs.db
