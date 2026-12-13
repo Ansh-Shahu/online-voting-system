@@ -1,8 +1,0 @@
-V001|Himanshu Ghodmare|1234|true
-V002|Maruti Vyas|5678|false
-V003|Manoj Yadav|9012|false
-V004|Yash Rewatkar|3456|false
-V005|Prashant Wankhede|7890|false
-V006|Aditi Deotale|1234|false
-V007|Ayush Atram|5678|false
-V008|Vaishnavi Bisen|9012|false

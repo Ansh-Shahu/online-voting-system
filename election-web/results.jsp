@@ -66,14 +66,15 @@ button:hover { background-color:#357abd; }
 <div style="text-align:center; margin-bottom:20px; margin-top:20px;">
     <a href="index.jsp"><button>Back to Home</button></a>
     <button onclick="location.reload()">Refresh</button>
-    <a href="results_export.txt" download><button>Download Results</button></a>
+    <a href="download.jsp"><button>Download Results</button></a>
 </div>
 
 <h2>Election Results</h2>
 
 <%
     try {
-        String filePath = application.getRealPath("/WEB-INF/data/candidates.txt");
+        String home = (String) Class.forName("java.lang.System").getMethod("getProperty", String.class).invoke(null, "user.home");
+        String filePath = home + "/election-data/candidates.txt";
         File file = new File(filePath);
 
         if (!file.exists()) {

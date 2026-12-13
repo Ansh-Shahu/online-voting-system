@@ -72,7 +72,8 @@ button:hover { background-color:#357abd; }
 
 <%
     try {
-        String filePath = application.getRealPath("/WEB-INF/data/candidates.txt");
+        String home = (String) Class.forName("java.lang.System").getMethod("getProperty", String.class).invoke(null, "user.home");
+        String filePath = home + "/election-data/candidates.txt";
         File file = new File(filePath);
 
         if (!file.exists()) {

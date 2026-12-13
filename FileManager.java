@@ -4,13 +4,15 @@ import java.util.*;
 
 public class FileManager {
 
-    private static final String CANDIDATE_FILE = "candidates.txt";
-    private static final String VOTER_FILE = "voters.txt";
-    private static final String VOTES_FILE = "votes.txt";
-    private static final String EXPORT_FILE = "results_export.txt";
+    private static final String DATA_DIR = System.getProperty("election.data", System.getProperty("user.home") + File.separator + "election-data");
+    private static final String CANDIDATE_FILE = DATA_DIR + File.separator + "candidates.txt";
+    private static final String VOTER_FILE = DATA_DIR + File.separator + "voters.txt";
+    private static final String VOTES_FILE = DATA_DIR + File.separator + "votes.txt";
+    private static final String EXPORT_FILE = DATA_DIR + File.separator + "results_export.txt";
 
     static {
         try {
+            Files.createDirectories(Paths.get(DATA_DIR));
             createIfNotExist(CANDIDATE_FILE);
             createIfNotExist(VOTER_FILE);
             createIfNotExist(VOTES_FILE);
